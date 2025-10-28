@@ -24,9 +24,15 @@ Route::get('/{page}.html', function ($page) {
 
 // Serve cakupan pages
 Route::get('/cakupan/{page}.html', function ($page) {
-    $path = base_path('../FrontEnd/cakupan/' . $page . '.html');
-    if (file_exists($path)) {
-        return response()->file($path);
+    $phpPath = base_path('../FrontEnd/cakupan/' . $page . '.php');
+    $htmlPath = base_path('../FrontEnd/cakupan/' . $page . '.html');
+    
+    if (file_exists($phpPath)) {
+        ob_start();
+        include $phpPath;
+        return ob_get_clean();
+    } elseif (file_exists($htmlPath)) {
+        return response()->file($htmlPath);
     }
     abort(404);
 });
