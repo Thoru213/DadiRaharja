@@ -1,0 +1,162 @@
+/* ====== GLOBAL ====== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f8f9fa;
+}
+
+/* ====== NAVBAR ====== */
+.navbar {
+  background: #2d6a4f;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  text-decoration: underline;
+}
+
+/* ====== NAVBAR DROPDOWN ====== */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #1b4332;
+}
+
+/* 🔹 Dropdown Menu */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #f8f9fa;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-radius: 6px;
+  min-width: 180px;
+  z-index: 10;
+  padding: 0.5rem 0;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: #333;
+  text-decoration: none;
+}
+
+.dropdown-content a:hover {
+  background-color: #e9ecef;
+}
+
+/* 🔹 Hover Effect to Show */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* ====== HERO ====== */
+.hero {
+  background: url('../images/hero-bg.jpg') center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 6rem 2rem;
+}
+.hero h1 {
+  font-size: 2.5rem;
+}
+.hero p {
+  font-size: 1.1rem;
+}
+
+/* ====== SECTION UMUM ====== */
+section {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+section h2 {
+  color: #1b4332;
+  margin-bottom: 1rem;
+}
+
+/* ====== CAKUPAN ====== */
+.cakupan-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+.cakupan-item {
+  background: white;
+  width: 80%;
+  max-width: 600px;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  text-decoration: none;
+  color: inherit;
+}
+.cakupan-item:hover {
+  background: #d8f3dc;
+  transform: translateY(-4px);
+}
+
+/* ====== GALERI ====== */
+.galeri-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.galeri-grid img {
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* ====== KONTAK ====== */
+.kontak iframe {
+  width: 90%;
+  height: 300px;
+  border: none;
+  margin-top: 1rem;
+  border-radius: 10px;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  background: #1b4332;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
