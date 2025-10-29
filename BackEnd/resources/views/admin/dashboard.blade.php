@@ -10,7 +10,7 @@
         <div class="card">
             <h3>Total Fasilitas</h3>
             <p style="font-size: 32px; font-weight: bold; color: #2e7d32;">
-                {{ \App\Models\Fasilitas::count() ?? 0 }}
+                {{ (\App\Models\Pertanian::count() + \App\Models\Pariwisata::count() + \App\Models\UMKM::count()) }}
             </p>
         </div>
         
