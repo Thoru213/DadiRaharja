@@ -44,28 +44,72 @@ $pertanianData = \App\Models\Pertanian::latest()->get();
 ?>
 
 <section>
-    <h2>Pertanian & Perkebunan</h2>
+    <h2 style="text-align: center; margin-bottom: 2rem;">Pertanian & Perkebunan</h2>
+    
+    <img src="../assets/images/pertanian.jpg" alt="Pertanian" class="cakupan-img">
+    
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; line-height: 1.8; color: #555;">
+      Gugur Gunung mengembangkan berbagai kegiatan pertanian yang berfokus pada hasil alam lokal seperti padi, kopi, sayuran organik,
+      dan tanaman buah musiman.
+      Kami juga mendorong inovasi di bidang pertanian berkelanjutan melalui pelatihan dan kolaborasi masyarakat.
+    </p>
     
     <?php if($pertanianData->count() > 0): ?>
-        <?php foreach($pertanianData as $item): ?>
-            <div style="margin-bottom: 2rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
-                <?php if($item->gambar): ?>
-                    <img src="/<?php echo $item->gambar; ?>" alt="<?php echo htmlspecialchars($item->judul); ?>" class="cakupan-img">
-                <?php endif; ?>
-                <h3><?php echo htmlspecialchars($item->judul); ?></h3>
-                <p><?php echo nl2br(htmlspecialchars($item->deskripsi)); ?></p>
-                <small style="color: #666;">Ditambahkan: <?php echo $item->created_at->format('d M Y'); ?></small>
-            </div>
-        <?php endforeach; ?>
-    <?php else: ?>
-        <img src="../assets/images/pertanian.jpg" alt="Pertanian" class="cakupan-img">
-        <p>
-          Gugur Gunung mengembangkan berbagai kegiatan pertanian yang berfokus pada hasil alam lokal seperti padi, kopi, sayuran organik, 
-          dan tanaman buah musiman.  
-          Kami juga mendorong inovasi di bidang pertanian berkelanjutan melalui pelatihan dan kolaborasi masyarakat.
-        </p>
+        <h3 style="text-align: center; color: #2d6a4f; margin-bottom: 2rem;">Yang Dapat Anda Nikmati</h3>
+        <h2 style="text-align: center; color: #2d6a4f; font-size: 2.5rem; margin-bottom: 3rem;">Fasilitas Kami</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
+            <?php foreach($pertanianData as $item): ?>
+                <div class="facility-card">
+                    <?php if($item->gambar): ?>
+                        <img src="/<?php echo $item->gambar; ?>" alt="<?php echo htmlspecialchars($item->judul); ?>">
+                    <?php endif; ?>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="color: #2d6a4f; margin-bottom: 1rem;"><?php echo htmlspecialchars($item->judul); ?></h3>
+                        <p style="color: #666; line-height: 1.6; text-align: justify;"><?php echo nl2br(htmlspecialchars($item->deskripsi)); ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
     <?php endif; ?>
-  </section>
+</section>
+
+<style>
+.facility-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.facility-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 10px 10px 0 0;
+    display: block;
+    background: #f8f9fa;
+}
+
+@media (max-width: 1024px) {
+    section > div {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    section > div {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
 
   <!-- 🔹 FOOTER -->
   <footer>
