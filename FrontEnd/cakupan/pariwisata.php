@@ -19,14 +19,14 @@ header("Pragma: no-cache");
     <nav class="navbar">
       <div class="logo">🌾 Gugur Gunung</div>
       <ul class="nav-links">
-  <li><a href="../index.html">Beranda</a></li>
+  <li><a href="/">Beranda</a></li>
 
   <li class="dropdown">
     <a href="#">Cakupan ▾</a>
     <div class="dropdown-content">
-      <a href="../cakupan/pertanian.html">Pertanian & Perkebunan</a>
-      <a href="../cakupan/pariwisata.html">Pariwisata</a>
-      <a href="../cakupan/umkm.html">UMKM</a>
+      <a href="/cakupan/pertanian">Pertanian & Perkebunan</a>
+      <a href="/cakupan/pariwisata">Pariwisata</a>
+      <a href="/cakupan/umkm">UMKM</a>
     </div>
   </li>
 </ul>
@@ -34,7 +34,7 @@ header("Pragma: no-cache");
 
   <!-- 🔹 TOMBOL KEMBALI -->
   <div class="back-btn-container">
-    <a href="../index.html" class="back-btn">← Kembali ke Beranda</a>
+    <a href="/" class="back-btn">← Kembali ke Beranda</a>
   </div>
 
 <?php
