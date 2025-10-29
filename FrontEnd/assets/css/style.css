@@ -86,16 +86,18 @@ body {
 
 /* ====== HERO ====== */
 .hero {
-  background: url('../images/hero-bg.jpg') center/cover no-repeat;
+  background: url('../images/hero-bg.jpg') center/contain no-repeat #f8f9fa;
   color: white;
   text-align: center;
   padding: 6rem 2rem;
 }
 .hero h1 {
   font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
 }
 .hero p {
   font-size: 1.1rem;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
 }
 
 /* ====== SECTION UMUM ====== */
