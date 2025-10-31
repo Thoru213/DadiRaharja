@@ -5,8 +5,17 @@ use App\Http\Controllers\Api\AssetController;
 
 // Serve main HTML file
 Route::get('/', function () {
-    return response()->file(base_path('../FrontEnd/index.html'));
+    $phpPath = base_path('../FrontEnd/index.php');
+    if (file_exists($phpPath)) {
+        ob_start();
+        include $phpPath;
+        return ob_get_clean();
+    }
+    abort(404);
 });
+
+// Load admin routes first (before catch-all routes)
+require __DIR__.'/admin.php';
 
 // API routes for assets
 Route::get('assets/css/{file}', [AssetController::class, 'serveCss']);
@@ -35,11 +44,6 @@ Route::get('/cakupan/{page}.html', function ($page) {
 
 // Serve other HTML pages (contact, gallery, etc. - without .html extension)
 Route::get('/{page}', function ($page) {
-    // Skip if it's an admin route or asset
-    if (in_array($page, ['admin', 'assets', 'cakupan'])) {
-        abort(404);
-    }
-    
     $path = base_path('../FrontEnd/' . $page . '.html');
     if (file_exists($path)) {
         return response()->file($path);
@@ -51,5 +55,3 @@ Route::get('/{page}', function ($page) {
 Route::get('/{page}.html', function ($page) {
     return redirect('/' . $page, 301);
 });
-
-require __DIR__.'/admin.php';

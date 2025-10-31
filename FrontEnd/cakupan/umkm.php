@@ -18,7 +18,12 @@ header("Pragma: no-cache");
   <header>
     <nav class="navbar">
       <div class="logo">🌾 Gugur Gunung</div>
-      <ul class="nav-links">
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
   <li><a href="/">Beranda</a></li>
 
   <li class="dropdown">
@@ -111,10 +116,23 @@ $umkmData = \App\Models\UMKM::latest()->get();
 }
 </style>
 
-  <!-- 🔹 FOOTER -->
+    <!-- 🔹 FOOTER -->
   <footer>
     <p>© 2025 Gugur Gunung. All rights reserved.</p>
   </footer>
+
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('active');
+    }
+    
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('active');
+      });
+    });
+  </script>
 
 </body>
 </html>

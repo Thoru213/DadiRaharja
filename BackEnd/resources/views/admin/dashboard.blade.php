@@ -7,11 +7,22 @@
     </div>
 
     <div class="stat-box">
-        <div class="card">
+        <div class="card" style="position: relative; cursor: pointer;">
             <h3>Total Fasilitas</h3>
             <p style="font-size: 32px; font-weight: bold; color: #2e7d32;">
                 {{ (\App\Models\Pertanian::count() + \App\Models\Pariwisata::count() + \App\Models\UMKM::count()) }}
             </p>
+            <div class="facility-tooltip">
+                <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong>Pertanian:</strong> {{ \App\Models\Pertanian::count() }}
+                </div>
+                <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong>Pariwisata:</strong> {{ \App\Models\Pariwisata::count() }}
+                </div>
+                <div style="padding: 0.5rem 0;">
+                    <strong>UMKM:</strong> {{ \App\Models\UMKM::count() }}
+                </div>
+            </div>
         </div>
         
         <div class="card">
