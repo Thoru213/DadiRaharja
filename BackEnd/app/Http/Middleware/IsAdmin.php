@@ -11,9 +11,9 @@ class IsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // Jika belum login, redirect ke halaman login admin
+        // Jika belum login, redirect ke halaman login
         if (!Auth::check()) {
-            return redirect()->route('admin.login');
+            return redirect()->route('login');
         }
 
         // Ambil data user yang sedang login
@@ -21,7 +21,7 @@ class IsAdmin
 
         // Jika user bukan admin
         if ($user->role !== 'admin') {
-            return redirect('/'); // arahkan ke home atau halaman lain
+            return redirect('/')->with('error', 'Anda tidak memiliki akses ke halaman ini.');
         }
 
         return $next($request);

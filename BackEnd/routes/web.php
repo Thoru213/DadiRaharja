@@ -1,57 +1,62 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\AssetController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\CakupanController;
 
-// Serve main HTML file
-Route::get('/', function () {
-    $phpPath = base_path('../FrontEnd/index.php');
-    if (file_exists($phpPath)) {
-        ob_start();
-        include $phpPath;
-        return ob_get_clean();
-    }
-    abort(404);
-});
+/*
+|--------------------------------------------------------------------------
+| Authentication Routes
+|--------------------------------------------------------------------------
+*/
+// Check if auth.php exists, if not we'll handle it gracefully
+if (file_exists(__DIR__.'/auth.php')) {
+    require __DIR__.'/auth.php';
+}
 
-// Load admin routes first (before catch-all routes)
+/*
+|--------------------------------------------------------------------------
+| Admin Routes
+|--------------------------------------------------------------------------
+*/
 require __DIR__.'/admin.php';
 
-// API routes for assets
-Route::get('assets/css/{file}', [AssetController::class, 'serveCss']);
-Route::get('assets/js/{file}', [AssetController::class, 'serveJs']);
-Route::get('assets/images/{file}', [AssetController::class, 'serveImage']);
+/*
+|--------------------------------------------------------------------------
+| Public Frontend Routes
+|--------------------------------------------------------------------------
+*/
 
-// Serve cakupan pages (without .html extension - CLEAN URLs)
-Route::get('/cakupan/{page}', function ($page) {
-    $phpPath = base_path('../FrontEnd/cakupan/' . $page . '.php');
-    $htmlPath = base_path('../FrontEnd/cakupan/' . $page . '.html');
-    
-    if (file_exists($phpPath)) {
-        ob_start();
-        include $phpPath;
-        return ob_get_clean();
-    } elseif (file_exists($htmlPath)) {
-        return response()->file($htmlPath);
-    }
-    abort(404);
+// Homepage
+Route::get('/', [PageController::class, 'index'])->name('home');
+
+// Cakupan pages
+Route::get('/cakupan/{page}', [CakupanController::class, 'show'])
+    ->name('cakupan.show')
+    ->where('page', '[a-z0-9\-]+'); // Only allow lowercase, numbers, and hyphens
+
+/*
+|--------------------------------------------------------------------------
+| Authenticated Routes
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
 });
 
-// Serve cakupan pages (with .html extension - backward compatibility)
+/*
+|--------------------------------------------------------------------------
+| Backward Compatibility Redirects (Optional - Remove after migration)
+|--------------------------------------------------------------------------
+*/
+
+// Redirect old .html URLs to clean URLs
 Route::get('/cakupan/{page}.html', function ($page) {
     return redirect('/cakupan/' . $page, 301);
-});
+})->where('page', '.*');
 
-// Serve other HTML pages (contact, gallery, etc. - without .html extension)
-Route::get('/{page}', function ($page) {
-    $path = base_path('../FrontEnd/' . $page . '.html');
-    if (file_exists($path)) {
-        return response()->file($path);
-    }
-    abort(404);
-});
-
-// Serve other HTML pages (with .html extension - backward compatibility)
 Route::get('/{page}.html', function ($page) {
     return redirect('/' . $page, 301);
-});
+})->where('page', '.*');

@@ -41,13 +41,15 @@ class PariwisataController extends Controller
         return redirect()->route('admin.pariwisata.index')->with('success', 'Data berhasil ditambahkan!');
     }
 
-    public function edit(Pariwisata $pariwisata)
+    public function edit($id)
     {
+        $pariwisata = Pariwisata::findOrFail($id);
         return view('admin.pariwisata.form', compact('pariwisata'));
     }
 
-    public function update(Request $request, Pariwisata $pariwisata)
+    public function update(Request $request, $id)
     {
+        $pariwisata = Pariwisata::findOrFail($id);
         $request->validate([
             'judul' => 'required|string|max:255',
             'deskripsi' => 'required|string',
@@ -72,8 +74,10 @@ class PariwisataController extends Controller
         return redirect()->route('admin.pariwisata.index')->with('success', 'Data berhasil diupdate!');
     }
 
-    public function destroy(Pariwisata $pariwisata)
+    public function destroy($id)
     {
+        $pariwisata = Pariwisata::findOrFail($id);
+        
         if ($pariwisata->gambar && file_exists(public_path($pariwisata->gambar))) {
             unlink(public_path($pariwisata->gambar));
         }

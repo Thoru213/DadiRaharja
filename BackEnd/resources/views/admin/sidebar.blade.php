@@ -5,7 +5,7 @@
         <li><a href="{{ route('admin.pariwisata.index') }}">🏕️ Pariwisata</a></li>
         <li><a href="{{ route('admin.umkm.index') }}">🧺 UMKM</a></li>
         <li><a href="#">🖼️ Galeri</a></li>
-        <li><a href="#">📜 Tentang Kami</a></li>
-        <li><a href="#">📍 Kontak</a></li>
+        <li><a href="{{ route('admin.settings.tentang-kami') }}">📜 Tentang Kami</a></li>
+        <li><a href="{{ route('admin.settings.kontak') }}">📍 Kontak</a></li>
     </ul>
 </div>

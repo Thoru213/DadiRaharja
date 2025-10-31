@@ -25,18 +25,37 @@
             </div>
         </div>
         
-        <div class="card">
-            <h3>Total Galeri</h3>
+        <div class="card" style="position: relative; cursor: pointer;">
+            <h3>Total Gambar Fasilitas</h3>
             <p style="font-size: 32px; font-weight: bold; color: #2e7d32;">
-                {{ \App\Models\Galeri::count() ?? 0 }}
+                {{ (\App\Models\Pertanian::whereNotNull('gambar')->count() + \App\Models\Pariwisata::whereNotNull('gambar')->count() + \App\Models\UMKM::whereNotNull('gambar')->count()) }}
             </p>
+            <div class="facility-tooltip">
+                <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong>Pertanian:</strong> {{ \App\Models\Pertanian::whereNotNull('gambar')->count() }} gambar
+                </div>
+                <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong>Pariwisata:</strong> {{ \App\Models\Pariwisata::whereNotNull('gambar')->count() }} gambar
+                </div>
+                <div style="padding: 0.5rem 0;">
+                    <strong>UMKM:</strong> {{ \App\Models\UMKM::whereNotNull('gambar')->count() }} gambar
+                </div>
+            </div>
         </div>
         
-        <div class="card">
+        <div class="card" style="position: relative; cursor: pointer;">
             <h3>Total Users</h3>
             <p style="font-size: 32px; font-weight: bold; color: #2e7d32;">
                 {{ \App\Models\User::count() ?? 0 }}
             </p>
+            <div class="facility-tooltip">
+                <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong>Admin:</strong> {{ \App\Models\User::where('role', 'admin')->count() }}
+                </div>
+                <div style="padding: 0.5rem 0;">
+                    <strong>Regular:</strong> {{ \App\Models\User::where('role', '!=', 'admin')->orWhereNull('role')->count() }}
+                </div>
+            </div>
         </div>
     </div>
 
