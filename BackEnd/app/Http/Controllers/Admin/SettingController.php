@@ -75,7 +75,7 @@ class SettingController extends Controller
             'phone' => 'required|string|max:20',
             'email' => 'required|email|max:255',
             'address' => 'required|string',
-            'maps_url' => 'nullable|url',
+            'maps_embed' => 'nullable|string',
             'facebook' => 'nullable|url',
             'instagram' => 'nullable|url',
         ]);
@@ -83,7 +83,7 @@ class SettingController extends Controller
         Setting::set('kontak_phone', $request->phone, 'text', 'kontak');
         Setting::set('kontak_email', $request->email, 'text', 'kontak');
         Setting::set('kontak_address', $request->address, 'textarea', 'kontak');
-        Setting::set('kontak_maps_url', $request->maps_url, 'text', 'kontak');
+        Setting::set('kontak_maps_embed', $request->maps_embed, 'textarea', 'kontak');
         Setting::set('kontak_facebook', $request->facebook, 'text', 'kontak');
         Setting::set('kontak_instagram', $request->instagram, 'text', 'kontak');
 

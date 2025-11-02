@@ -427,6 +427,11 @@ section p {
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   margin-top: 2rem;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 4rem;
+  padding-right: 4rem;
 }
 
 .galeri-item {
@@ -487,11 +492,15 @@ section p {
 @media (max-width: 1024px) {
   .galeri-grid {
     grid-template-columns: repeat(2, 1fr);
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 @media (max-width: 768px) {
   .galeri-grid {
     grid-template-columns: 1fr;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 
@@ -590,11 +599,84 @@ section p {
 
 /* ====== FOOTER ====== */
 footer {
-  background: #047857;
+  background: #2d2d2d;
   color: white;
+  padding: 3rem 0 0 0;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 2rem 2rem;
+}
+
+.footer-content {
+  max-width: 600px;
+}
+
+.footer-logo {
+  margin-bottom: 1.5rem;
+}
+
+.footer-label {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #999;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.footer-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #059669;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.footer-description {
+  color: #d1d5db;
+  line-height: 1.8;
+  margin: 0 0 2rem 0;
+  font-size: 0.95rem;
+  text-align: justify;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-icon {
+  width: 48px;
+  height: 48px;
+  background: #059669;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.footer-icon:hover {
+  background: #047857;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+}
+
+.footer-bottom {
+  background: #1f1f1f;
   text-align: center;
   padding: 1.5rem;
-  font-size: 1rem;
+  font-size: 0.9rem;
+  color: #999;
+  border-top: 1px solid #3d3d3d;
+}
+
+.footer-bottom p {
+  margin: 0;
 }
 
 /* ====== CAKUPAN PAGES ====== */

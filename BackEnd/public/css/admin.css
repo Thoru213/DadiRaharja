@@ -65,6 +65,89 @@ main {
   background: #fff;
 }
 
+.admin-footer {
+  background: #2d2d2d;
+  color: white;
+  padding: 3rem 0 0 0;
+  margin-top: 0;
+}
+
+.admin-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 2rem 2rem;
+}
+
+.admin-footer-content {
+  max-width: 600px;
+}
+
+.admin-footer-logo {
+  margin-bottom: 1.5rem;
+}
+
+.admin-footer-label {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #999;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.admin-footer-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #059669;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.admin-footer-description {
+  color: #d1d5db;
+  line-height: 1.8;
+  margin: 0 0 2rem 0;
+  font-size: 0.95rem;
+  text-align: justify;
+}
+
+.admin-footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+.admin-footer-icon {
+  width: 48px;
+  height: 48px;
+  background: #059669;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.admin-footer-icon:hover {
+  background: #047857;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+}
+
+.admin-footer-bottom {
+  background: #1f1f1f;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: #999;
+  border-top: 1px solid #3d3d3d;
+}
+
+.admin-footer-bottom p {
+  margin: 0;
+}
+
+/* Keep old .footer for backward compatibility */
 .footer {
   background: #1b5e20;
   color: white;

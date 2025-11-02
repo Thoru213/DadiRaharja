@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Agrowisata Dadi Raharja</title>
+    <title>Login - BUMKAL Dadi Raharja</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <style>
         * {
             margin: 0;
@@ -13,11 +14,39 @@
         
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: calc(100% + 20px);
+            background-image: url('{{ asset("uploads/login-bg.jpg") }}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(5px);
+            transform: scale(1.1);
+            z-index: -2;
+        }
+        
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
         }
         
         .login-container {
@@ -153,8 +182,8 @@
 </head>
 <body>
     <div class="login-container">
-        <h1>🌾 Login</h1>
-        <p class="subtitle">Agrowisata Dadi Raharja</p>
+        <h1> Login</h1>
+        <p class="subtitle">BUMKAL Dadi Raharja</p>
         
         @if (session('status'))
             <div class="success-message">

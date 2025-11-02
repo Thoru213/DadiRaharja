@@ -39,6 +39,15 @@
                 </div>
             @endforeach
         </div>
+    @else
+        <div style="text-align: center; padding: 4rem 2rem; background: #f0f9ff; border-radius: 15px; max-width: 600px; margin: 0 auto;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🌱</div>
+            <h3 style="color: #047857; font-size: 1.5rem; margin-bottom: 1rem;">Fasilitas Akan Segera Hadir</h3>
+            <p style="color: #6b7280; font-size: 1.1rem; line-height: 1.6;">
+                Kami sedang mempersiapkan berbagai layanan yang menarik untuk Anda. 
+                Nantikan kehadirannya segera!
+            </p>
+        </div>
     @endif
 </section>
 

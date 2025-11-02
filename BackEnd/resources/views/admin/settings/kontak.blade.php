@@ -88,6 +88,19 @@
         border-color: #dc2626;
     }
     
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+    
+    textarea#maps_embed {
+        background-color: #f9fafb;
+        color: #1f2937;
+    }
+    
     .invalid-feedback {
         color: #dc2626;
         font-size: 0.875rem;
@@ -236,17 +249,21 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="maps_url">🗺️ Google Maps Embed URL</label>
-                    <input type="url"
-                           name="maps_url"
-                           id="maps_url"
-                           class="form-control @error('maps_url') is-invalid @enderror"
-                           value="{{ old('maps_url', App\Models\Setting::get('kontak_maps_url', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.5!2d107.123!3d-6.789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNDcnMjAuNCJTIDEwN8KwMDcnMjIuOCJF!5e0!3m2!1sen!2sid!4v1234567890')) }}"
-                           placeholder="https://www.google.com/maps/embed?pb=...">
+                    <label for="maps_embed">🗺️ Google Maps Embed Code</label>
+                    <textarea name="maps_embed"
+                              id="maps_embed"
+                              rows="5"
+                              class="form-control @error('maps_embed') is-invalid @enderror"
+                              placeholder='<iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>'>{{ old('maps_embed', App\Models\Setting::get('kontak_maps_embed', '')) }}</textarea>
                     <small class="form-text">
-                        💡 Cara mendapatkan: Buka Google Maps → Cari lokasi → Share → Embed a map → Copy HTML
+                        💡 <strong>Cara mendapatkan:</strong><br>
+                        1. Buka <a href="https://www.google.com/maps" target="_blank" style="color: #047857; font-weight: 600;">Google Maps</a><br>
+                        2. Cari lokasi Anda<br>
+                        3. Klik <strong>Share</strong> → Pilih <strong>Embed a map</strong><br>
+                        4. Klik <strong>Copy HTML</strong><br>
+                        5. Paste kode HTML lengkap di sini (termasuk tag &lt;iframe&gt;)
                     </small>
-                    @error('maps_url')
+                    @error('maps_embed')
                         <span class="invalid-feedback">{{ $message }}</span>
                     @enderror
                 </div>
