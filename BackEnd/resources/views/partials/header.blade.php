@@ -1,8 +1,8 @@
 <header class="{{ request()->routeIs('home') ? 'transparent-nav' : 'solid-nav' }}">
     <nav class="navbar">
         <div class="logo">
-            <span style="color: white; font-weight: 700; letter-spacing: 0.5px; font-size: 2.0em;">BUMKAL</span><br>
-            <span style="color: #10b981; font-weight: 700; font-size: 1.5em; letter-spacing: -0.5px;">Dadi Raharja</span>
+            <span style="color: white; font-weight: 700; letter-spacing: 0.5px; font-size: 1.7em;">BUMKAL</span><br>
+            <span class="logo-subtitle" style="font-weight: 700; font-size: 1.8em; letter-spacing: -0.5px;">Dadi Raharja</span>
         </div>
         <div class="hamburger" onclick="toggleMenu()">
             <span></span>

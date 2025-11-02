@@ -72,26 +72,67 @@
     <p style="color: #666; font-size: 1rem; margin-bottom: 0.5rem;">Galeri Foto</p>
     <h2 style="color: #047857;">Keindahan Agrowisata Kami</h2>
     <div class="galeri-grid">
+        {{-- Pertanian Images --}}
         @foreach($pertanianData as $item)
-            <div class="galeri-item">
-                <img src="{{ asset($item->gambar) }}" alt="{{ $item->judul }}">
+            <div class="galeri-item" style="position: relative; overflow: hidden; border-radius: 10px;">
+                <img src="{{ asset($item->gambar) }}"
+                     alt="{{ $item->judul }}"
+                     class="galeri-img"
+                     loading="lazy"
+                     style="width: 100%; height: 100%; object-fit: cover;">
                 <div class="galeri-caption">{{ $item->judul }}</div>
             </div>
         @endforeach
         
+        {{-- Pariwisata Images --}}
         @foreach($pariwisataData as $item)
-            <div class="galeri-item">
-                <img src="{{ asset($item->gambar) }}" alt="{{ $item->judul }}">
+            <div class="galeri-item" style="position: relative; overflow: hidden; border-radius: 10px;">
+                <img src="{{ asset($item->gambar) }}"
+                     alt="{{ $item->judul }}"
+                     class="galeri-img"
+                     loading="lazy"
+                     style="width: 100%; height: 100%; object-fit: cover;">
                 <div class="galeri-caption">{{ $item->judul }}</div>
             </div>
         @endforeach
         
+        {{-- UMKM Images --}}
         @foreach($umkmData as $item)
-            <div class="galeri-item">
-                <img src="{{ asset($item->gambar) }}" alt="{{ $item->judul }}">
+            <div class="galeri-item" style="position: relative; overflow: hidden; border-radius: 10px;">
+                <img src="{{ asset($item->gambar) }}"
+                     alt="{{ $item->judul }}"
+                     class="galeri-img"
+                     loading="lazy"
+                     style="width: 100%; height: 100%; object-fit: cover;">
                 <div class="galeri-caption">{{ $item->judul }}</div>
             </div>
         @endforeach
+        
+        {{-- Gallery Images with Blur-up Effect --}}
+        @foreach($galeriData as $item)
+            <div class="galeri-item" style="position: relative; overflow: hidden; border-radius: 10px;">
+                {{-- Tiny blurred placeholder --}}
+                @if($item->gambar_thumb)
+                <img src="{{ asset('storage/' . $item->gambar_thumb) }}"
+                     alt="{{ $item->judul }}"
+                     style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(20px); transform: scale(1.1); z-index: 1;">
+                @endif
+                
+                {{-- Full image with lazy loading --}}
+                <img data-src="{{ asset('storage/' . $item->gambar) }}"
+                     alt="{{ $item->judul }}"
+                     class="lazy-load galeri-img"
+                     loading="lazy"
+                     style="position: relative; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s ease; z-index: 2;">
+                <div class="galeri-caption">{{ $item->judul }}</div>
+            </div>
+        @endforeach
+        
+        @if($pertanianData->count() == 0 && $pariwisataData->count() == 0 && $umkmData->count() == 0 && $galeriData->count() == 0)
+            <div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #6b7280;">
+                <p style="font-size: 1.2rem;">📷 Belum ada foto di galeri</p>
+            </div>
+        @endif
     </div>
 </section>
 

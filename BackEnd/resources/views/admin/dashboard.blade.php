@@ -10,35 +10,38 @@
         <div class="card" style="position: relative; cursor: pointer;">
             <h3>Total Fasilitas</h3>
             <p style="font-size: 32px; font-weight: bold; color: #2e7d32;">
-                {{ (\App\Models\Pertanian::count() + \App\Models\Pariwisata::count() + \App\Models\UMKM::count()) }}
+                {{ $stats['pertanian'] + $stats['pariwisata'] + $stats['umkm'] }}
             </p>
             <div class="facility-tooltip">
                 <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
-                    <strong>Pertanian:</strong> {{ \App\Models\Pertanian::count() }}
+                    <strong>Pertanian:</strong> {{ $stats['pertanian'] }}
                 </div>
                 <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
-                    <strong>Pariwisata:</strong> {{ \App\Models\Pariwisata::count() }}
+                    <strong>Pariwisata:</strong> {{ $stats['pariwisata'] }}
                 </div>
                 <div style="padding: 0.5rem 0;">
-                    <strong>UMKM:</strong> {{ \App\Models\UMKM::count() }}
+                    <strong>UMKM:</strong> {{ $stats['umkm'] }}
                 </div>
             </div>
         </div>
         
         <div class="card" style="position: relative; cursor: pointer;">
-            <h3>Total Gambar Fasilitas</h3>
+            <h3>Total Gambar</h3>
             <p style="font-size: 32px; font-weight: bold; color: #2e7d32;">
-                {{ (\App\Models\Pertanian::whereNotNull('gambar')->count() + \App\Models\Pariwisata::whereNotNull('gambar')->count() + \App\Models\UMKM::whereNotNull('gambar')->count()) }}
+                {{ $stats['total_gambar'] }}
             </p>
             <div class="facility-tooltip">
                 <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
-                    <strong>Pertanian:</strong> {{ \App\Models\Pertanian::whereNotNull('gambar')->count() }} gambar
+                    <strong>Pertanian:</strong> {{ $stats['pertanian'] }} gambar
                 </div>
                 <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
-                    <strong>Pariwisata:</strong> {{ \App\Models\Pariwisata::whereNotNull('gambar')->count() }} gambar
+                    <strong>Pariwisata:</strong> {{ $stats['pariwisata'] }} gambar
+                </div>
+                <div style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <strong>UMKM:</strong> {{ $stats['umkm'] }} gambar
                 </div>
                 <div style="padding: 0.5rem 0;">
-                    <strong>UMKM:</strong> {{ \App\Models\UMKM::whereNotNull('gambar')->count() }} gambar
+                    <strong>Galeri:</strong> {{ $stats['galeri'] }} gambar
                 </div>
             </div>
         </div>

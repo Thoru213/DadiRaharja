@@ -13,10 +13,13 @@
     
     <img src="{{ asset('assets/images/pertanian.jpg') }}" alt="Pertanian" class="cakupan-img">
     
-    <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; line-height: 1.8; color: #555;">
-        Gugur Gunung mengembangkan berbagai kegiatan pertanian yang berfokus pada hasil alam lokal seperti padi, kopi, sayuran organik,
-        dan tanaman buah musiman.
-        Kami juga mendorong inovasi di bidang pertanian berkelanjutan melalui pelatihan dan kolaborasi masyarakat.
+    <p style="text-align: justify; max-width: 800px; margin: 0 auto 3rem; line-height: 1.8; color: #555;">
+        Bidang Pertanian dan Perkebunan merupakan salah satu sector yang ada di
+        Bumkal Dadi Raharja. Kawasan ini mengembangkan berbagai komoditas unggulan
+        sebagai bagian dari program ketahanan pangan pemerintah, yang menjadi hasil
+        pertanian khas masyarakat setempat. Melalui konsep eduwisata, pengunjung
+        dapat belajar langsung tentang proses budidaya tanaman, sekaligus suasana
+        alam pedesaan yang asri dan produktif.
     </p>
     
     @if($pertanianData->count() > 0)

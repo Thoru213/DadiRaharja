@@ -13,10 +13,15 @@
     
     <img src="{{ asset('assets/images/umkm.jpg') }}" alt="UMKM" class="cakupan-img">
     
-    <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; line-height: 1.8; color: #555;">
-        Gugur Gunung turut mendukung UMKM lokal dalam mengembangkan produk unggulan seperti kopi bubuk,
-        kerajinan tangan, dan olahan pangan khas daerah.
-        Melalui promosi digital dan pameran rutin, kami membantu UMKM untuk tumbuh dan menjangkau pasar yang lebih luas.
+    <p style="text-align: justify; max-width: 800px; margin: 0 auto 3rem; line-height: 1.8; color: #555;">
+        Bidang UMKM di Bumkal Dadi Raharja Berfokus pada pengolahan hasil bumi
+        dari sector pertanian dan perkebunan, serta kerja sama dengan pelaku
+        usaha local di sekitar Kawasan. Kolaborasi ini bertujuan untuk
+        meningkatkan nilai tambah produk pertanian dan memperkuat eknonomi
+        masyarakat melalui inovasi dan pemasaran yang berkelanjutan. Kawasan ini
+        juga telah menyiapkan layout tenant bagi UMKM setempat sebagai wadah
+        kolaborasi dan promosi produk unggulan desa, sehingga dapat memperluas
+        peluang usaha dan memberdayakan masyarakat secara langsung.
     </p>
     
     @if($umkmData->count() > 0)

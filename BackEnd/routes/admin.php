@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\PertanianController;
 use App\Http\Controllers\Admin\PariwisataController;
 use App\Http\Controllers\Admin\UMKMController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\GaleriController;
 
 // Redirect /admin/login to main login
 Route::get('/admin/login', function () {
@@ -20,6 +21,7 @@ Route::middleware(['auth', 'is_admin'])->group(function () {
     Route::resource('admin/pertanian', PertanianController::class)->names('admin.pertanian');
     Route::resource('admin/pariwisata', PariwisataController::class)->names('admin.pariwisata');
     Route::resource('admin/umkm', UMKMController::class)->names('admin.umkm');
+    Route::resource('admin/galeri', GaleriController::class)->names('admin.galeri');
     
     // Settings
     Route::get('admin/settings/tentang-kami', [SettingController::class, 'tentangKami'])->name('admin.settings.tentang-kami');
