@@ -13,10 +13,7 @@
             <div class="footer-social">
                 @php
                     $instagramUrl = App\Models\Setting::get('kontak_instagram', '#');
-                    $mapsEmbed = App\Models\Setting::get('kontak_maps_embed', '');
-                    // Extract Google Maps URL from iframe if available
-                    preg_match('/src="([^"]+)"/', $mapsEmbed, $matches);
-                    $mapsUrl = $matches[1] ?? '#';
+                    $mapsUrl = 'https://maps.app.goo.gl/TKk9fFgrwFHNoTwu8';
                 @endphp
                 
                 @if($instagramUrl && $instagramUrl !== '#')
