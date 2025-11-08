@@ -63,8 +63,8 @@
     </div>
 
     <div style="margin-top: 30px;">
-        <h2>Informasi Sistem</h2>
+        <!-- <h2>Informasi Sistem</h2>
         <p>Email: {{ Auth::user()->email }}</p>
-        <p>Role: <span style="background: #2e7d32; color: white; padding: 4px 8px; border-radius: 3px;">{{ Auth::user()->role }}</span></p>
+        <p>Role: <span style="background: #2e7d32; color: white; padding: 4px 8px; border-radius: 3px;">{{ Auth::user()->role }}</span></p> -->
     </div>
 @endsection

@@ -5,9 +5,23 @@
 @section('content')
 <!-- 🔹 HERO SECTION -->
 <section class="hero">
-    <div class="hero-content">
-        <h1>Rasakan Serunya Berkemah di Tengah Perkebunan</h1>
-        <p>Jelajahi pengalaman agrowisata terbaik yang menggabungkan pesona bumi perkemahan dengan keasrian perkebunan. Nikmati udara segar, keindahan alam, serta aktivitas edukatif dan rekreasi untuk keluarga dan teman.</p>
+    <div class="hero-container">
+        <!-- Left: YouTube Video -->
+        <div class="hero-video">
+            <iframe 
+                src="https://www.youtube.com/embed/D9vsEqrsZxU?si=382Y8TfUOubfdUE4" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        <!-- Right: Hero Content -->
+        <div class="hero-content">
+            <h1>Rasakan Serunya Berkemah di Tengah Perkebunan</h1>
+            <p>Jelajahi pengalaman agrowisata terbaik yang menggabungkan pesona bumi perkemahan dengan keasrian perkebunan. Nikmati udara segar, keindahan alam, serta aktivitas edukatif dan rekreasi untuk keluarga dan teman.</p>
+        </div>
     </div>
 </section>
 
